@@ -1,0 +1,23 @@
+# ROS2 colcon build artifacts
+build/
+install/
+log/
+Log/
+logs/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+.venv_mujoco/
+
+# Runtime diagnostic logs & temporary files
+*.csv
+*.db3
+*.mcap
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,65 @@
+# ============================================================
+# reBot Arm B601-RS + Gemini 305 ROS2 Humble 节点运行配置
+# ------------------------------------------------------------
+# 核心算法与硬件参数单一真相源（不要重复复制）：
+#   - config/v14.yaml     : 四层伺服、深度保护链、Gemini 305 相机、200Hz 仿真动力学
+#   - config/rs_mit.yaml  : B601-RS 200Hz MIT P0~P4、0.095kg 载荷、三级过温保护
+#   - config/grasp.yaml   : J7 夹爪捏合映射与实测开合角 (5.2° ~ 285.2°)
+#
+# 本文件仅保存 ROS2 节点级参数与常用快捷覆盖项（负值 = 沿用 v14.yaml）。
+# 运行时可通过 `ros2 param set /servo_node gain 2.0` 在线调参（自动过红线校验）。
+# ============================================================
+
+vision_node:
+  ros__parameters:
+    v14_cfg: ""                 # 留空自动解析 share/config/v14.yaml
+    camera_type: "gemini305"    # gemini305 | gemini2 | auto
+    headless: false
+    fps: -1                     # -1 沿用 v14.yaml (60fps)
+    distance: -1.0              # -1.0 沿用对应相机默认值 (305=0.35m, gemini2=0.40m)
+    detector_backend: ""        # "" 沿用 v14.yaml ("auto")；可选 auto / cpu / gpu
+    color_exposure_ms: -1.0     # -1.0 沿用 v14.yaml (6.0ms)
+    enable_keyboard_global: true
+
+servo_node:
+  ros__parameters:
+    v14_cfg: ""
+    rs_mit_cfg: ""
+    grasp_cfg: ""
+    home_pose_file: ""
+    hand_eye_file: ""
+    joint_offset_file: ""
+    sim: false                  # true = 离线 200Hz 数字孪生后端（不碰真机 CAN）
+    control_mode: "VISUAL_SERVO"  # IDLE | VISUAL_SERVO | MUJOCO_TELEOP
+    gripper_type: "soft_gripper"  # soft_gripper | rigid | standard | none
+    camera_type: "gemini305"      # gemini305 | gemini2 | auto（联动外参/深度/0.095 vs 0.32kg 载荷）
+    camera_mount: "auto"          # auto | gemini305_v3 | gemini2 | none | <custom mesh path>
+    custom_urdf: ""
+    enable_follow: true
+    enable_gripper: true
+    move_to_home_on_start: true
+    diag_enable: true
+    diag_log_dir: ""
+    # 高频覆盖项（<0 表示沿用 v14.yaml；在线修改强制经过 validate_v14_config 红线校验）
+    distance: -1.0
+    gain: -1.0
+    gain_x: -1.0
+    max_vel: -1.0
+    # v15 MuJoCo 双向遥操作安全限制
+    teleop_max_speed_deg_s: 35.0
+    teleop_align_tol_deg: 8.0
+    teleop_watchdog_s: 0.25
+    # ROS2 生态发布频率
+    joint_state_hz: 50.0
+    marker_hz: 10.0
+    status_hz: 10.0
+
+mujoco_bridge_node:
+  ros__parameters:
+    host: "127.0.0.1"
+    state_port: 19870
+    cmd_port: 19871
+    max_tx_hz: 100.0
+    rx_poll_hz: 100.0
+    watchdog_s: 0.25
+    enable_teleop_rx: true

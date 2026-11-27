@@ -1,0 +1,6 @@
+# Safely switch servo_node active control mode: IDLE | VISUAL_SERVO | MUJOCO_TELEOP
+string mode
+---
+bool success
+string active_mode
+string message

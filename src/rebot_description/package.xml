@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rebot_description</name>
+  <version>2.1.0</version>
+  <description>Modular URDF, meshes, and RViz2 descriptions for Seeed reBot Arm B601-RS (rigid/soft gripper and selectable camera mounts)</description>
+  <maintainer email="tony@localhost.localdomain">rebot</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

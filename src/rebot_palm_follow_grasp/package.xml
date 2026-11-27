@@ -2,14 +2,24 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>rebot_palm_follow_grasp</name>
-  <version>2.0.0</version>
-  <description>reBot Arm B601-RS palm following + pinch grasping (ROS2 port)</description>
+  <version>3.0.0</version>
+  <description>reBot Arm B601-RS + Orbbec Gemini 305 v14 visual servoing, pinch grasping, and v15 MuJoCo digital twin teleoperation (ROS2 Humble)</description>
   <maintainer email="tony@localhost.localdomain">rebot</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>tf2_ros</depend>
   <depend>rebot_interfaces</depend>
+  <depend>rebot_description</depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
 
   <export>
     <build_type>ament_python</build_type>

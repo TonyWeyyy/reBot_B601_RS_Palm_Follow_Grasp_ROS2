@@ -7,6 +7,9 @@ find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/PalmTarget.msg"
+  "msg/ServoTelemetry.msg"
+  "msg/TeleopTarget.msg"
+  "srv/SetControlMode.srv"
   DEPENDENCIES std_msgs
 )
 
